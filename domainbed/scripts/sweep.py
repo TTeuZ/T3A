@@ -358,14 +358,14 @@ if __name__ == "__main__":
             jobs += [UAJob(
                 train_args, args.output_dir,
                 adapt_algorithm=method) for train_args in args_list]
-            jobs += [UAJob(
-                train_args, args.output_dir,
-                adapt_algorithm='{}-{}'.format(method, '8'))
-                for train_args in args_list]
-            jobs += [UAJob(
-                train_args, args.output_dir,
-                adapt_algorithm='{}-{}'.format(method, '200'))
-                for train_args in args_list]
+            # jobs += [UAJob(
+            #     train_args, args.output_dir,
+            #     adapt_algorithm='{}-{}'.format(method, '8'))
+            #     for train_args in args_list]
+            # jobs += [UAJob(
+            #     train_args, args.output_dir,
+            #     adapt_algorithm='{}-{}'.format(method, '200'))
+            #     for train_args in args_list]
 
         for job in jobs:
             print(job)
