@@ -27,8 +27,8 @@ def _hparams(algorithm, dataset, random_seed):
     # Unconditional hparam definitions.
 
     _hparam('data_augmentation', True, lambda r: True)
-    _hparam('resnet18', False, lambda r: False)
-    _hparam('backbone', 'resnet50', lambda r: 'resnet50')
+    _hparam('resnet18', True, lambda r: False)
+    _hparam('backbone', 'resnet18', lambda r: 'resnet18')
     _hparam('resnet_dropout', 0., lambda r: r.choice([0.0, 0.1, 0.5]))
     _hparam('class_balanced', False, lambda r: False)
     _hparam('nonlinear_classifier', False, lambda r: False)

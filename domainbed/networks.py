@@ -97,8 +97,8 @@ class ResNet(torch.nn.Module):
             self.n_outputs = 2048
             self.disable_bn = False
 
-        if self.disable_bn:
-            self.network = remove_batch_norm_from_resnet(self.network)
+        # if self.disable_bn:
+        #     self.network = remove_batch_norm_from_resnet(self.network)
 
         # adapt number of channels
         nc = input_shape[0]
@@ -115,8 +115,10 @@ class ResNet(torch.nn.Module):
         # save memory
         del self.network.fc
         self.network.fc = Identity()
+
         if self.disable_bn:
             self.freeze_bn()
+            
         self.hparams = hparams
         self.dropout = nn.Dropout(hparams['resnet_dropout'])
 
